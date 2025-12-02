@@ -1,0 +1,35 @@
+version: '3.9'
+
+networks:
+  default:
+    driver: bridge
+services:  
+  db:    
+    image: mcr.microsoft.com/mssql/server
+    container_name: db-sqlserver-prueba
+    networks:
+      - default
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=S3cretP@ssword
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+  # app:
+  #   container_name: card_services
+  #   build:
+  #     dockerfile: ./src/Web.Api/Dockerfile
+  #     context: .
+  #   environment:
+  #     - ASPNETCORE_URLS=http://*:80
+  #     - ASPNETCORE_ENVIRONMENT=Development
+  #   ports:
+  #     - "5044:80"
+  #   restart: always   
+  #   depends_on:
+  #     - db
+volumes:
+  # SQL Server data volume
+  sql_data:
+    # Define the volume to persist SQL Server data
